@@ -8,7 +8,7 @@ const person: Person = {
   role: "Sales & Business Analysis",
   avatar: "/images/avatar.jpg",
   email: "dhimanangad24@gmail.com",
-  location: "Pune, India", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
+  location: 'Asia/Kolkata', // Correct IANA time zone identifier
   languages: ["English", "Hindi"], // optional: Leave the array empty if you don't want to display languages
   locale: "en", // BCP 47 language tag for the HTML lang attribute, e.g., 'en', 'ja', 'zh-TW'
 };
