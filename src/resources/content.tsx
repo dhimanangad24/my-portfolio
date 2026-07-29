@@ -38,7 +38,7 @@ const social: Social = [
   {
     name: "Email",
     icon: "email",
-    link: `mailto:{dhimanangad24@gmail.com}`,
+    link: `mailto:dhimanangad24@gmail.com`,
     essential: true,
   },
 ];
