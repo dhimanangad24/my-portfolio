@@ -9,6 +9,7 @@ export {
   work,
   gallery,
   projects,
+  folders,
 } from "./content";
 
 export {

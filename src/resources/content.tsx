@@ -5,9 +5,9 @@ const person: Person = {
   lastName: "Dhiman",
   name: `Angad Singh Dhiman`,
   role: "Sales & Operations Lead",
-  avatar: "/images/avatar.jpg",
+  avatar: "/images/avatar.jpeg",
   email: "dhimanangad24@gmail.com",
-  location: "Asia/Kolkata", // IANA time zone identifier — drives the clock
+  location: "Asia/Kolkata", // IANA time zone identifier, drives the clock
   city: "Pune, India", // Human-readable location shown in the header
   languages: ["English", "Hindi"],
   locale: "en",
@@ -45,7 +45,7 @@ const home: Home = {
   image: "/images/og/home.jpg",
   label: "Home",
   title: `${person.name}`,
-  description: `Sales & operations lead who learned business by doing it — selling, shipping, and building real things.`,
+  description: `Sales & operations lead who learned business by doing it, selling, shipping, and building real things.`,
   headline: <>Sales, systems, and figuring it out.</>,
   featured: {
     display: false,
@@ -54,7 +54,7 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Angad — Sales & Operations Lead at the Moonshine Honey Project, where I run B2B sales and
+      I'm Angad, Sales & Operations Lead at the Moonshine Honey Project, where I run B2B sales and
       build the systems that turn a side project into a real business. Three years of shipping real
       work instead of sitting in classrooms.
     </>
@@ -82,7 +82,7 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        Angad is a Pune-based sales and operations lead who learned business by doing it — selling on
+        Angad is a Pune-based sales and operations lead who learned business by doing it, selling on
         the street, closing B2B accounts in person, and building the systems behind a growing honey
         brand. Over three years at Let's Enterprise he shipped events, products, and sales engines
         instead of sitting through lectures. He currently runs the Moonshine Honey Project like it's
@@ -97,10 +97,10 @@ const about: About = {
       {
         company: "Moonshine Honey Project (Ronin Beverages)",
         timeframe: "Nov 2025 – Present",
-        role: "Sales & Operations Lead — Founder's Office",
+        role: "Sales & Operations Lead, Founder's Office",
         achievements: [
           <>
-            Built the B2B sales engine from scratch — billed 168 unique customers and moved ~10,200
+            Built the B2B sales engine from scratch, billed 168 unique customers and moved ~10,200
             kg of honey across 769 order lines in six months, closing accounts in person from Goa to
             Bangalore to Mumbai.
           </>,
@@ -109,7 +109,7 @@ const about: About = {
             held wastage under 2% against a ~5% industry norm.
           </>,
           <>
-            Turned a supplier's error into the more profitable SKU — a ₹2.25L profit swing — by
+            Turned a supplier's error into the more profitable SKU, a ₹2.25L profit swing, by
             running the unit economics before reacting.
           </>,
           <>
@@ -122,10 +122,10 @@ const about: About = {
       {
         company: "The Impact Engine",
         timeframe: "2025",
-        role: "Business Development — First BD Hire",
+        role: "Business Development, First BD Hire",
         achievements: [
           <>
-            Built the company's entire outbound sales playbook from zero as the first BD hire — ideal
+            Built the company's entire outbound sales playbook from zero as the first BD hire, ideal
             customer profiles, tooling (Apollo, LinkedIn), cold email, and a master tracker future
             hires still run on.
           </>,
@@ -147,11 +147,11 @@ const about: About = {
       {
         company: "Dhiman Industries",
         timeframe: "2024",
-        role: "Operations & Purchasing — Apprenticeship",
+        role: "Operations & Purchasing, Apprenticeship",
         achievements: [
           <>
             Ran purchasing and vendor negotiations and learned the family manufacturing business from
-            the floor up — client interactions, maintenance, and day-to-day operations.
+            the floor up, client interactions, maintenance, and day-to-day operations.
           </>,
         ],
         images: [],
@@ -164,13 +164,13 @@ const about: About = {
     institutions: [
       {
         name: "Savitribai Phule Pune University",
-        description: <>BBA — Bachelor of Business Administration (2023 – 2026).</>,
+        description: <>BBA, Bachelor of Business Administration (2023 – 2026).</>,
       },
       {
         name: "Let's Enterprise (UG-MED)",
         description: (
           <>
-            Undergraduate Program in Multidisciplinary Entrepreneurship Development — a three-year
+            Undergraduate Program in Multidisciplinary Entrepreneurship Development, a three-year
             apprenticeship built entirely on real business projects (2023 – 2026).
           </>
         ),
@@ -181,7 +181,7 @@ const about: About = {
       },
       {
         name: "CBRTI",
-        description: <>Five-day beekeeping and honey-science course — self-initiated for product credibility.</>,
+        description: <>Five-day beekeeping and honey-science course, self-initiated for product credibility.</>,
       },
     ],
   },
@@ -226,7 +226,7 @@ const about: About = {
         description: (
           <>
             Unit economics, pricing, and funnel design. Every escalation comes with the math attached
-            — options, not problems.
+, options, not problems.
           </>
         ),
         tags: [
@@ -274,7 +274,7 @@ const gallery: Gallery = {
   path: "/gallery",
   label: "Projects",
   title: `Projects – ${person.name}`,
-  description: `The full body of work — three years of building, selling, and shipping.`,
+  description: `The full body of work, three years of building, selling, and shipping.`,
   images: [],
 };
 
@@ -300,7 +300,7 @@ const projects: ProjectEntry[] = [
     title: "The Impact Engine",
     timeframe: "2025",
     description:
-      "First business-development hire. Built the entire outbound sales playbook from scratch — ICPs, tooling, cold email, and a tracker future hires still use.",
+      "First business-development hire. Built the entire outbound sales playbook from scratch, ICPs, tooling, cold email, and a tracker future hires still use.",
     tag: "Business Development",
     link: "/work/the-impact-engine",
   },
@@ -308,7 +308,7 @@ const projects: ProjectEntry[] = [
     title: "YelloSKYE",
     timeframe: "2024 – 2025",
     description:
-      "Content strategy and business development for a drone-tech startup — social SOPs, influencer engagement, and the hiring JD for the role that replaced me.",
+      "Content strategy and business development for a drone-tech startup, social SOPs, influencer engagement, and the hiring JD for the role that replaced me.",
     tag: "BD & Content",
     link: "/work/yelloskye",
   },
@@ -316,12 +316,12 @@ const projects: ProjectEntry[] = [
     title: "Karo 4",
     timeframe: "2024",
     description:
-      "Led logistics and sponsorship for an immersive city-wide event — 100 attendees, 20 cars, workshops across Pune. Raised ₹1.7L from six sponsors.",
+      "Led logistics and sponsorship for an immersive city-wide event, 100 attendees, 20 cars, workshops across Pune. Raised ₹1.7L from six sponsors.",
     tag: "Events",
     link: "/work/karo-4",
   },
   {
-    title: "Stahl — Experiential Retail & Gifting",
+    title: "Stahl, Experiential Retail & Gifting",
     timeframe: "2024 – 2025",
     description:
       "Designed a functional experiential retail concept for a premium cookware brand, then built a B2B corporate-gifting playbook (ICP, value prop, HR channel).",
@@ -331,25 +331,25 @@ const projects: ProjectEntry[] = [
     title: "Momentum",
     timeframe: "2024",
     description:
-      "Designed a digital productivity product in 17 days — from research to business plan to a co-working GTM pitch.",
+      "Designed a digital productivity product in 17 days, from research to business plan to a co-working GTM pitch.",
     tag: "Product",
   },
   {
     title: "Kickstart → Fruitbox",
     timeframe: "2023",
     description:
-      "Turned ₹10,000 into ₹40,000 in three weeks — nimbu paani and brownies, iterated into a fruit-box business through direct selling.",
+      "Turned ₹10,000 into ₹40,000 in three weeks, nimbu paani and brownies, iterated into a fruit-box business through direct selling.",
     tag: "Sales",
   },
   {
     title: "Murder Mystery Marketing",
     timeframe: "2023 – 2024",
     description:
-      "Ran a WhatsApp-first marketing funnel for a ticketed event — landing pages, Brevo + IFTTT automation, and a full TOFU–BOFU sales flow.",
+      "Ran a WhatsApp-first marketing funnel for a ticketed event, landing pages, Brevo + IFTTT automation, and a full TOFU–BOFU sales flow.",
     tag: "Growth & Automation",
   },
   {
-    title: "MaraasZ — Digital Art Gallery",
+    title: "MaraasZ, Digital Art Gallery",
     timeframe: "2023",
     description:
       "Built a website and Instagram community for a collaborative art project and drove real engagement to it.",
@@ -366,7 +366,7 @@ const projects: ProjectEntry[] = [
     title: "3D Product Development",
     timeframe: "2024",
     description:
-      "Designed a modular desk organizer end-to-end — customer profile, value proposition, and a business model built around selling, not just designing.",
+      "Designed a modular desk organizer end-to-end, customer profile, value proposition, and a business model built around selling, not just designing.",
     tag: "Product",
   },
   {
@@ -380,7 +380,7 @@ const projects: ProjectEntry[] = [
     title: "Barter Trade Experiment",
     timeframe: "2023",
     description:
-      "A negotiation and value-exchange challenge — trading up from a small item through a chain of deals.",
+      "A negotiation and value-exchange challenge, trading up from a small item through a chain of deals.",
     tag: "Negotiation",
   },
   {
@@ -392,4 +392,44 @@ const projects: ProjectEntry[] = [
   },
 ];
 
-export { person, social, newsletter, home, about, blog, work, gallery, projects };
+// Folder-style cards for the landing page — each groups a slice of the work.
+export type FolderEntry = {
+  label: string;
+  count: string;
+  blurb: string;
+  items: string[];
+  href: string;
+};
+
+const folders: FolderEntry[] = [
+  {
+    label: "Sales & Operations",
+    count: "Ongoing",
+    blurb: "Running B2B sales and operations for a craft-honey brand, from first sale to systems.",
+    items: ["Moonshine Honey Project", "Kickstart, Fruitbox", "Unit economics & logistics"],
+    href: "/work/moonshine-honey-project",
+  },
+  {
+    label: "Business Development",
+    count: "2 roles",
+    blurb: "Built outbound sales from zero as a first BD hire, plus content and growth for startups.",
+    items: ["The Impact Engine", "YelloSKYE", "Stahl gifting playbook"],
+    href: "/work/the-impact-engine",
+  },
+  {
+    label: "Events & Community",
+    count: "3 projects",
+    blurb: "Immersive events, outreach campaigns, and communities built from scratch.",
+    items: ["Karo 4", "History Literature Festival", "MaraasZ"],
+    href: "/work/karo-4",
+  },
+  {
+    label: "Writing",
+    count: "3 essays",
+    blurb: "Essays on ambition, stillness, and what remains, published on Medium and beyond.",
+    items: ["The Weight of a Soul", "A Strange Stillness", "Clarity in the Chaos of Ambition"],
+    href: "/blog",
+  },
+];
+
+export { person, social, newsletter, home, about, blog, work, gallery, projects, folders };

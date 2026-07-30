@@ -1,0 +1,64 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.folder {
+  position: relative;
+  display: block;
+  padding-top: 16px;
+  cursor: pointer;
+}
+
+.sheet {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 16px;
+  bottom: 0;
+  border-radius: 12px;
+  background: var(--neutral-background-medium, rgba(127, 127, 127, 0.1));
+  border: 1px solid var(--neutral-alpha-weak, rgba(127, 127, 127, 0.15));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.sheetA {
+  transform: translateY(-10px) rotate(-2.5deg);
+  opacity: 0.55;
+}
+
+.sheetB {
+  transform: translateY(-5px) rotate(1.75deg);
+  opacity: 0.8;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  min-height: 190px;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease;
+}
+
+.folder:hover .card {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+}
+
+.folder:hover .sheetA {
+  transform: translateY(-20px) rotate(-6deg);
+}
+
+.folder:hover .sheetB {
+  transform: translateY(-12px) rotate(5deg);
+}
