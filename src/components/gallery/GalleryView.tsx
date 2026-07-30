@@ -1,23 +1,52 @@
 "use client";
 
-import { Media, MasonryGrid } from "@once-ui-system/core";
-import { gallery } from "@/resources";
+import { Column, Row, Tag, Text } from "@once-ui-system/core";
+import { projects } from "@/resources";
+import { SmartLink } from "@once-ui-system/core";
 
 export default function GalleryView() {
   return (
-    <MasonryGrid columns={2} s={{ columns: 1 }}>
-      {gallery.images.map((image, index) => (
-        <Media
-          enlarge
-          priority={index < 10}
-          sizes="(max-width: 560px) 100vw, 50vw"
-          key={index}
-          radius="m"
-          aspectRatio={image.orientation === "horizontal" ? "16 / 9" : "3 / 4"}
-          src={image.src}
-          alt={image.alt}
-        />
-      ))}
-    </MasonryGrid>
+    <Column fillWidth gap="16" marginBottom="40">
+      {projects.map((project, index) => {
+        const card = (
+          <Column
+            fillWidth
+            gap="12"
+            padding="24"
+            radius="l"
+            border="neutral-alpha-weak"
+            background="surface"
+          >
+            <Row fillWidth horizontal="between" vertical="center" gap="16" wrap>
+              <Text variant="heading-strong-l">{project.title}</Text>
+              <Text variant="label-default-s" onBackground="neutral-weak">
+                {project.timeframe}
+              </Text>
+            </Row>
+            <Text variant="body-default-m" onBackground="neutral-weak">
+              {project.description}
+            </Text>
+            <Row gap="8" wrap vertical="center">
+              <Tag size="s">{project.tag}</Tag>
+              {project.link && (
+                <Text variant="label-default-s" onBackground="brand-weak">
+                  Read case study →
+                </Text>
+              )}
+            </Row>
+          </Column>
+        );
+
+        return project.link ? (
+          <SmartLink key={index} href={project.link} style={{ width: "100%" }}>
+            {card}
+          </SmartLink>
+        ) : (
+          <Column key={index} fillWidth>
+            {card}
+          </Column>
+        );
+      })}
+    </Column>
   );
 }

@@ -1,16 +1,16 @@
 import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
-import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
   firstName: "Angad Singh",
   lastName: "Dhiman",
   name: `Angad Singh Dhiman`,
-  role: "Sales & Business Analysis",
+  role: "Sales & Operations Lead",
   avatar: "/images/avatar.jpg",
   email: "dhimanangad24@gmail.com",
-  location: 'Asia/Kolkata', // Correct IANA time zone identifier
-  languages: ["English", "Hindi"], // optional: Leave the array empty if you don't want to display languages
-  locale: "en", // BCP 47 language tag for the HTML lang attribute, e.g., 'en', 'ja', 'zh-TW'
+  location: "Asia/Kolkata", // IANA time zone identifier — drives the clock
+  city: "Pune, India", // Human-readable location shown in the header
+  languages: ["English", "Hindi"],
+  locale: "en",
 };
 
 const newsletter: Newsletter = {
@@ -20,13 +20,10 @@ const newsletter: Newsletter = {
 };
 
 const social: Social = [
-  // Links are automatically displayed.
-  // Import new icons in /once-ui/icons.ts
-  // Set essentials: true for links you want to show on the about page
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "www.linkedin.com/in/dhimanangad24",
+    link: "https://www.linkedin.com/in/dhimanangad24",
     essential: true,
   },
   {
@@ -47,26 +44,19 @@ const home: Home = {
   path: "/",
   image: "/images/og/home.jpg",
   label: "Home",
-  title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Building bridges between design and code</>,
+  title: `${person.name}`,
+  description: `Sales & operations lead who learned business by doing it — selling, shipping, and building real things.`,
+  headline: <>Sales, systems, and figuring it out.</>,
   featured: {
-    display: true,
-    title: (
-      <Row gap="12" vertical="center">
-        <strong className="ml-4">Once UI</strong>{" "}
-        <Line background="brand-alpha-strong" vert height="20" />
-        <Text marginRight="4" onBackground="brand-medium">
-          Featured work
-        </Text>
-      </Row>
-    ),
-    href: "/work/building-once-ui-a-customizable-design-system",
+    display: false,
+    title: <></>,
+    href: "",
   },
   subline: (
     <>
-      I'm {person.firstName}, a {person.role.toLowerCase()} at{" "}
-      <Text as="span" size="xl" weight="strong">ONCE UI</Text>, where I craft intuitive <br /> user experiences. After hours, I build my own projects.
+      I'm Angad — Sales & Operations Lead at the Moonshine Honey Project, where I run B2B sales and
+      build the systems that turn a side project into a real business. Three years of shipping real
+      work instead of sitting in classrooms.
     </>
   ),
 };
@@ -75,7 +65,7 @@ const about: About = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  description: `Meet ${person.name}, ${person.role} based in ${person.city}`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -84,60 +74,84 @@ const about: About = {
     display: true,
   },
   calendar: {
-    display: true,
-    link: "https://cal.com",
+    display: false,
+    link: "",
   },
   intro: {
     display: true,
     title: "Introduction",
     description: (
       <>
-        {person.firstName} is a {person.location.split("/")[1]?.replace("_", " ")}-based {person.role.toLowerCase()} with a passion for transforming complex challenges
-        into simple, elegant design solutions. Their work spans digital interfaces, interactive
-        experiences, and the convergence of design and technology.
+        Angad is a Pune-based sales and operations lead who learned business by doing it — selling on
+        the street, closing B2B accounts in person, and building the systems behind a growing honey
+        brand. Over three years at Let's Enterprise he shipped events, products, and sales engines
+        instead of sitting through lectures. He currently runs the Moonshine Honey Project like it's
+        already his own.
       </>
     ),
   },
   work: {
-    display: true, // set to false to hide this section
+    display: true,
     title: "Work Experience",
     experiences: [
       {
-        company: "FLY",
-        timeframe: "2022 - Present",
-        role: "Senior Design Engineer",
+        company: "Moonshine Honey Project (Ronin Beverages)",
+        timeframe: "Nov 2025 – Present",
+        role: "Sales & Operations Lead — Founder's Office",
         achievements: [
           <>
-            Redesigned the UI/UX for the FLY platform, resulting in a 20% increase in user
-            engagement and 30% faster load times.
+            Built the B2B sales engine from scratch — billed 168 unique customers and moved ~10,200
+            kg of honey across 769 order lines in six months, closing accounts in person from Goa to
+            Bangalore to Mumbai.
           </>,
           <>
-            Spearheaded the integration of AI tools into design workflows, enabling designers to
-            iterate 50% faster.
+            Cut logistics costs by ~50% (₹1.1–1.2L → ₹60k per month) by re-tendering couriers, and
+            held wastage under 2% against a ~5% industry norm.
+          </>,
+          <>
+            Turned a supplier's error into the more profitable SKU — a ₹2.25L profit swing — by
+            running the unit economics before reacting.
+          </>,
+          <>
+            Took an FSSAI manufacturing licence from facility hunt to submission, and rebuilt the
+            brand's website, D2C store, and new-product line.
           </>,
         ],
-        images: [
-          // optional: leave the array empty if you don't want to display images
-          {
-            src: "/images/projects/project-01/cover-01.jpg",
-            alt: "Once UI Project",
-            width: 16,
-            height: 9,
-          },
-        ],
+        images: [],
       },
       {
-        company: "Creativ3",
-        timeframe: "2018 - 2022",
-        role: "Lead Designer",
+        company: "The Impact Engine",
+        timeframe: "2025",
+        role: "Business Development — First BD Hire",
         achievements: [
           <>
-            Developed a design system that unified the brand across multiple platforms, improving
-            design consistency by 40%.
+            Built the company's entire outbound sales playbook from zero as the first BD hire — ideal
+            customer profiles, tooling (Apollo, LinkedIn), cold email, and a master tracker future
+            hires still run on.
           </>,
+        ],
+        images: [],
+      },
+      {
+        company: "YelloSKYE",
+        timeframe: "2024 – 2025",
+        role: "Business Development & Content Strategy",
+        achievements: [
           <>
-            Led a cross-functional team to launch a new product line, contributing to a 15% increase
-            in overall company revenue.
+            Created the content and social-media SOPs for a drone-tech startup, built the influencer
+            engagement strategy, and wrote the company's Social Media Manager job description.
+          </>,
+        ],
+        images: [],
+      },
+      {
+        company: "Dhiman Industries",
+        timeframe: "2024",
+        role: "Operations & Purchasing — Apprenticeship",
+        achievements: [
+          <>
+            Ran purchasing and vendor negotiations and learned the family manufacturing business from
+            the floor up — client interactions, maintenance, and day-to-day operations.
           </>,
         ],
         images: [],
@@ -145,78 +159,97 @@ const about: About = {
     ],
   },
   studies: {
-    display: true, // set to false to hide this section
+    display: true,
     title: "Studies",
     institutions: [
       {
-        name: "University of Jakarta",
-        description: <>Studied software engineering.</>,
+        name: "Savitribai Phule Pune University",
+        description: <>BBA — Bachelor of Business Administration (2023 – 2026).</>,
       },
       {
-        name: "Build the Future",
-        description: <>Studied online marketing and personal branding.</>,
+        name: "Let's Enterprise (UG-MED)",
+        description: (
+          <>
+            Undergraduate Program in Multidisciplinary Entrepreneurship Development — a three-year
+            apprenticeship built entirely on real business projects (2023 – 2026).
+          </>
+        ),
+      },
+      {
+        name: "Trinity College London",
+        description: <>Trained in music and acting.</>,
+      },
+      {
+        name: "CBRTI",
+        description: <>Five-day beekeeping and honey-science course — self-initiated for product credibility.</>,
       },
     ],
   },
   technical: {
-    display: true, // set to false to hide this section
-    title: "Technical skills",
+    display: true,
+    title: "Skills",
     skills: [
       {
-        title: "Figma",
+        title: "Sales & Business Development",
         description: (
-          <>Able to prototype in Figma with Once UI with unnatural speed.</>
+          <>
+            B2B field sales and tastings, cold outreach, account management, and closing in person.
+            Grew a personal book of ~₹91k in six months across HoReCa and D2C.
+          </>
         ),
         tags: [
-          {
-            name: "Figma",
-            icon: "figma",
-          },
+          { name: "B2B Sales" },
+          { name: "Field Sales" },
+          { name: "Cold Outreach" },
+          { name: "Account Management" },
         ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          {
-            src: "/images/projects/project-01/cover-02.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-          {
-            src: "/images/projects/project-01/cover-03.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
-        ],
+        images: [],
       },
       {
-        title: "Next.js",
+        title: "Operations & Systems",
         description: (
-          <>Building next gen apps with Next.js + Once UI + Supabase.</>
+          <>
+            Logistics, inventory, vendor negotiation, and turning recurring chaos into SOPs. Building
+            an MIS so the business runs on data, not memory.
+          </>
         ),
         tags: [
-          {
-            name: "JavaScript",
-            icon: "javascript",
-          },
-          {
-            name: "Next.js",
-            icon: "nextjs",
-          },
-          {
-            name: "Supabase",
-            icon: "supabase",
-          },
+          { name: "Logistics" },
+          { name: "Inventory / MIS" },
+          { name: "Vendor Negotiation" },
+          { name: "Process SOPs" },
         ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          {
-            src: "/images/projects/project-01/cover-04.jpg",
-            alt: "Project image",
-            width: 16,
-            height: 9,
-          },
+        images: [],
+      },
+      {
+        title: "Numbers & Strategy",
+        description: (
+          <>
+            Unit economics, pricing, and funnel design. Every escalation comes with the math attached
+            — options, not problems.
+          </>
+        ),
+        tags: [
+          { name: "Unit Economics" },
+          { name: "Pricing" },
+          { name: "Funnel Design" },
         ],
+        images: [],
+      },
+      {
+        title: "Brand & Growth",
+        description: (
+          <>
+            D2C on Shopify, Google Business, email campaigns, copywriting, and new-product
+            development from experiment to shelf.
+          </>
+        ),
+        tags: [
+          { name: "Shopify / D2C" },
+          { name: "Copywriting" },
+          { name: "Campaigns" },
+        ],
+        images: [],
       },
     ],
   },
@@ -224,71 +257,139 @@ const about: About = {
 
 const blog: Blog = {
   path: "/blog",
-  label: "Blog",
-  title: "Writing about design and tech...",
-  description: `Read what ${person.name} has been up to recently`,
-  // Create new blog posts by adding a new .mdx file to app/blog/posts
-  // All posts will be listed on the /blog route
+  label: "Field Notes",
+  title: "Field notes on selling, building, and shipping.",
+  description: `Lessons ${person.name} has picked up from real projects`,
 };
 
 const work: Work = {
   path: "/work",
   label: "Work",
-  title: `Projects – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
+  title: `Case studies – ${person.name}`,
+  description: `Deep dives into the biggest things ${person.name} has built`,
 };
 
+// Repurposed from the photo gallery into a full body-of-work index.
 const gallery: Gallery = {
   path: "/gallery",
-  label: "Gallery",
-  title: `Photo gallery – ${person.name}`,
-  description: `A photo collection by ${person.name}`,
-  // Images by https://lorant.one
-  // These are placeholder images, replace with your own
-  images: [
-    {
-      src: "/images/gallery/horizontal-1.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/vertical-4.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/horizontal-3.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/vertical-1.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/vertical-2.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/horizontal-2.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/horizontal-4.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/vertical-3.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-  ],
+  label: "Projects",
+  title: `Projects – ${person.name}`,
+  description: `The full body of work — three years of building, selling, and shipping.`,
+  images: [],
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery };
+// The complete project index rendered on the Projects page (no images).
+export type ProjectEntry = {
+  title: string;
+  timeframe: string;
+  description: string;
+  tag: string;
+  link?: string;
+};
+
+const projects: ProjectEntry[] = [
+  {
+    title: "Moonshine Honey Project",
+    timeframe: "2025 – Present",
+    description:
+      "Run B2B sales and operations for a craft-honey brand: 168 customers billed, ~10.2 tonnes moved, logistics cost halved, FSSAI licence and D2C rebuild owned end-to-end.",
+    tag: "Sales & Operations",
+    link: "/work/moonshine-honey-project",
+  },
+  {
+    title: "The Impact Engine",
+    timeframe: "2025",
+    description:
+      "First business-development hire. Built the entire outbound sales playbook from scratch — ICPs, tooling, cold email, and a tracker future hires still use.",
+    tag: "Business Development",
+    link: "/work/the-impact-engine",
+  },
+  {
+    title: "YelloSKYE",
+    timeframe: "2024 – 2025",
+    description:
+      "Content strategy and business development for a drone-tech startup — social SOPs, influencer engagement, and the hiring JD for the role that replaced me.",
+    tag: "BD & Content",
+    link: "/work/yelloskye",
+  },
+  {
+    title: "Karo 4",
+    timeframe: "2024",
+    description:
+      "Led logistics and sponsorship for an immersive city-wide event — 100 attendees, 20 cars, workshops across Pune. Raised ₹1.7L from six sponsors.",
+    tag: "Events",
+    link: "/work/karo-4",
+  },
+  {
+    title: "Stahl — Experiential Retail & Gifting",
+    timeframe: "2024 – 2025",
+    description:
+      "Designed a functional experiential retail concept for a premium cookware brand, then built a B2B corporate-gifting playbook (ICP, value prop, HR channel).",
+    tag: "Retail & B2B",
+  },
+  {
+    title: "Momentum",
+    timeframe: "2024",
+    description:
+      "Designed a digital productivity product in 17 days — from research to business plan to a co-working GTM pitch.",
+    tag: "Product",
+  },
+  {
+    title: "Kickstart → Fruitbox",
+    timeframe: "2023",
+    description:
+      "Turned ₹10,000 into ₹40,000 in three weeks — nimbu paani and brownies, iterated into a fruit-box business through direct selling.",
+    tag: "Sales",
+  },
+  {
+    title: "Murder Mystery Marketing",
+    timeframe: "2023 – 2024",
+    description:
+      "Ran a WhatsApp-first marketing funnel for a ticketed event — landing pages, Brevo + IFTTT automation, and a full TOFU–BOFU sales flow.",
+    tag: "Growth & Automation",
+  },
+  {
+    title: "MaraasZ — Digital Art Gallery",
+    timeframe: "2023",
+    description:
+      "Built a website and Instagram community for a collaborative art project and drove real engagement to it.",
+    tag: "Community",
+  },
+  {
+    title: "History Literature Festival",
+    timeframe: "2024",
+    description:
+      "Ran the outreach campaign across schools, colleges, and local influencers for a three-day festival at the Gokhale Institute.",
+    tag: "Outreach",
+  },
+  {
+    title: "3D Product Development",
+    timeframe: "2024",
+    description:
+      "Designed a modular desk organizer end-to-end — customer profile, value proposition, and a business model built around selling, not just designing.",
+    tag: "Product",
+  },
+  {
+    title: "Saree Collection Drive",
+    timeframe: "2023",
+    description:
+      "Collected 40+ unused sarees in under two days for a Rotary / Inner Wheel initiative through direct outreach.",
+    tag: "Outreach",
+  },
+  {
+    title: "Barter Trade Experiment",
+    timeframe: "2023",
+    description:
+      "A negotiation and value-exchange challenge — trading up from a small item through a chain of deals.",
+    tag: "Negotiation",
+  },
+  {
+    title: "Blaze Hackathon (FLAME)",
+    timeframe: "2024",
+    description:
+      "1st Runner-Up in a two-day product-development and go-to-market strategy competition.",
+    tag: "Competition",
+  },
+];
+
+export { person, social, newsletter, home, about, blog, work, gallery, projects };
