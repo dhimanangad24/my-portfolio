@@ -23,8 +23,10 @@ export type Person = {
   avatar: string;
   /** Email address */
   email: string;
-  /** IANA time zone location */
+  /** IANA time zone location — drives the live clock in the header */
   location: IANATimeZone;
+  /** Human-readable location shown in the header, e.g. "Pune, India" */
+  city?: string;
   /** Languages spoken */
   languages?: string[];
   /**

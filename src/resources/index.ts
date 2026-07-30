@@ -8,6 +8,7 @@ export {
   blog,
   work,
   gallery,
+  projects,
 } from "./content";
 
 export {
