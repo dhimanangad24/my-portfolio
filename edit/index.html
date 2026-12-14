@@ -42,7 +42,11 @@
   <div class="pvbar" id="pvbar" hidden>Preview mode: your changes stay in this browser and show on the preview site. Nothing is live yet. <button type="button" id="reset">Reset sample content</button></div>
   <div class="grid">
     <aside class="list">
-      <button type="button" class="it site" id="site-item"><span class="nm">Site details</span><span class="ty">Name, intro, contact</span></button>
+      <nav class="pages" id="pages" aria-label="Site settings">
+        <button type="button" class="it site" data-page="__site"><span class="nm">Site details</span><span class="ty">Name, intro, contact</span></button>
+        <button type="button" class="it site" data-page="__look"><span class="nm">Look and graph</span><span class="ty">Style, colours, graph settings</span></button>
+        <button type="button" class="it site" data-page="__cv"><span class="nm">Resume</span><span class="ty">Upload or replace your PDF</span></button>
+      </nav>
       <label class="sr" for="q">Search</label>
       <input id="q" placeholder="Search" autocomplete="off">
       <button type="button" class="btn pri wide" id="add">Add something</button>

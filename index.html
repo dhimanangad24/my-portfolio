@@ -4,55 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Angad Dhiman</title>
-<meta name="claude:search" content="A personal portfolio laid out like a knowledge graph: glowing, draggable nodes for work, projects, writing and skills, joined by lines, with skimmable cards below and filter chips that light up each cluster. Dark, cinematic, minimal.">
+<meta name="claude:search" content="A personal portfolio laid out like a knowledge graph: glowing, draggable nodes for work, projects, writing and skills, joined by lines, with skimmable cards below and filter chips that light up each cluster. Dark and glassy, in two looks: a frosted map with the graph floating behind everything, or a smoked poster with giant outlined type. Visitors can open graph settings to play with the forces, and open a resume PDF.">
 <meta name="description" content="A map of the work, the side builds and the stories.">
-<meta name="theme-color" content="#0c0c0e">
+<meta name="theme-color" content="#05060a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0c0e'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f4f4f5'/%3E%3Ccircle cx='7' cy='9' r='2.5' fill='%23f2b84b'/%3E%3Ccircle cx='25' cy='10' r='2.5' fill='%235ab0f6'/%3E%3Ccircle cx='22' cy='25' r='2.5' fill='%23ef7aa8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
+<body data-v="a">
 <div class="pv" id="pv" hidden>Preview with sample content. Nothing here is live yet. <a href="edit/index.html">Open the editor</a></div>
 
-<header class="bar">
+<header class="bar gl">
   <a class="brand" href="#top" id="brand">Angad Dhiman</a>
   <nav aria-label="Sections">
     <a href="#work">Work</a><a href="#projects">Projects</a><a href="#writing">Writing</a><a href="#contact">Contact</a>
+    <button type="button" class="cv" data-open-cv hidden>Resume</button>
   </nav>
 </header>
 
-<main>
-  <section class="hero" id="top">
+<section class="hero" id="top">
+  <div class="giant" aria-hidden="true" id="giant"></div>
+  <div class="stage" id="stage">
     <canvas id="g" role="img" aria-label="Graph of work, projects, writing and skills. The same items are listed below."></canvas>
-    <div class="copy">
-      <p class="status" id="status"></p>
-      <h1 id="name">Angad Dhiman</h1>
-      <p class="lede" id="headline"></p>
-      <p class="intro" id="intro"></p>
-      <div class="chips" id="filters" role="group" aria-label="Light up a cluster"></div>
-      <p class="hint">Drag a node. Hover to see what connects. Click to open it.</p>
+  </div>
+  <div class="gs" id="gs" hidden>
+    <button type="button" class="gs-t gl" id="gsT" aria-expanded="false" aria-controls="gsP">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      Graph settings
+    </button>
+    <div class="gs-p gl" id="gsP" hidden>
+      <details open><summary>Display</summary>
+        <div class="sw"><span id="arL">Arrows</span><button type="button" class="tg" role="switch" aria-checked="false" aria-labelledby="arL" id="arrows"></button></div>
+        <div id="dispR"></div>
+        <div class="gs-b"><button type="button" class="sbtn pri" id="anim">Animate</button></div>
+      </details>
+      <details open><summary>Forces</summary><div id="forceR"></div></details>
+      <div class="gs-b"><button type="button" class="sbtn" id="gsReset">Reset to default</button><button type="button" class="sbtn" id="gsX">Close</button></div>
     </div>
-  </section>
+  </div>
+  <div class="copy gl">
+    <p class="status" id="status"></p>
+    <h1 id="name">Angad Dhiman</h1>
+    <p class="lede" id="headline"></p>
+    <p class="intro" id="intro"></p>
+    <div class="pills" id="filters" role="group" aria-label="Light up a cluster"></div>
+    <p class="hint" id="hint">Drag a node, click to open it, Ctrl + scroll to zoom.</p>
+  </div>
+</section>
 
-  <section class="sec" id="work"><h2>Work</h2><div class="grid" id="l-work"></div></section>
-  <section class="sec" id="projects"><h2>Projects</h2><div class="grid" id="l-projects"></div></section>
-  <section class="sec" id="writing"><h2>Writing and making</h2><div class="grid" id="l-writing"></div></section>
-  <section class="sec" id="skills"><h2>What runs through it</h2><div class="skills" id="l-skills"></div></section>
+<main>
+  <section class="sec" id="work"><h2 data-big="WORK">Work</h2><div class="grid" id="l-work"></div></section>
+  <section class="sec" id="projects"><h2 data-big="BUILDS">Projects</h2><div class="grid" id="l-projects"></div></section>
+  <section class="sec" id="writing"><h2 data-big="WORDS">Writing and making</h2><div class="grid" id="l-writing"></div></section>
+  <section class="sec" id="skills"><h2 data-big="THREADS">What runs through it</h2><div class="skills" id="l-skills"></div></section>
 
   <section class="contact" id="contact">
-    <h2 id="c-title"></h2>
-    <p id="c-text"></p>
-    <div class="links" id="c-links"></div>
-    <p class="loc" id="loc"></p>
+    <div class="in gl">
+      <h2 id="c-title"></h2>
+      <p id="c-text"></p>
+      <div class="links" id="c-links"></div>
+      <p class="loc" id="loc"></p>
+    </div>
   </section>
 </main>
 
 <footer class="foot"><span>Drawn as a graph. Edited by hand.</span><span id="yr"></span></footer>
 
-<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="d-title" tabindex="-1"></aside>
 <div class="scrim" id="scrim" hidden></div>
+<aside class="drawer gl" id="drawer" aria-hidden="true" aria-labelledby="d-title" tabindex="-1"></aside>
+
+<div class="rv" id="rv" role="dialog" aria-modal="true" aria-labelledby="rvT" hidden>
+  <div class="box gl">
+    <button type="button" class="x" id="rvX" aria-label="Close resume"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="hd">
+      <div><b id="rvT">Resume</b><small id="rvM"></small></div>
+      <div class="acts"><a class="sbtn pri" id="rvD" href="#">Download PDF</a><a class="sbtn" id="rvO" href="#" target="_blank" rel="noopener">Open full size</a></div>
+    </div>
+    <div class="pdf"><iframe id="rvF" title="Resume PDF" loading="lazy"></iframe></div>
+  </div>
+</div>
+
 <p class="err" id="err" role="alert" hidden></p>
 
 <script type="module" src="assets/js/site.js"></script>

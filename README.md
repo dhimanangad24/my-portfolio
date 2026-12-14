@@ -28,7 +28,9 @@ anyone else, so the public key in `assets/js/config.js` is safe to publish.
 ## One-time setup
 
 1. In Supabase, open SQL Editor, paste `supabase/setup.sql` with the owner's
-   email in place of `OWNER_EMAIL_HERE`, and run it.
+   email in place of `OWNER_EMAIL_HERE`, and run it. If you set up before
+   December 2026, also run `supabase/update-2.sql` once (looks, colours, graph
+   settings, featured items and the resume PDF).
 2. In Authentication > URL Configuration, set Site URL to the live address and
    add `<live address>/edit/` under Redirect URLs.
 3. Put the Project URL and the publishable (or anon) key in `assets/js/config.js`.

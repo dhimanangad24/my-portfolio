@@ -2,7 +2,7 @@
 // (no Supabase settings yet) uses the sample content and keeps edits in
 // this browser only.
 import { SUPABASE_URL, SUPABASE_KEY } from "./config.js";
-import { seedSettings, seedNodes, seedEdges } from "./seed.js";
+import { seedSettings, seedNodes, seedEdges, LOOKS, PALETTES, GRAPH_DEFAULTS, GRAPH_DISPLAY, GRAPH_FORCES } from "./seed.js";
 
 export const LIVE = Boolean(SUPABASE_URL && SUPABASE_KEY);
 const DEMO_KEY = "portfolio-preview-v1";
@@ -27,6 +27,7 @@ export function normalise(raw) {
     links: Array.isArray(d.links) ? d.links : [],
     images: Array.isArray(d.images) ? d.images : [],
     public: d.public !== false,
+    highlight: d.highlight === true,
     sort: Number(d.sort) || 0,
   }));
   const ids = new Set(nodes.map((d) => d.id));
@@ -38,8 +39,28 @@ export function normalise(raw) {
     const p = pair(a, b), k = p.join("|");
     if (!seen.has(k)) { seen.add(k); edges.push(p); }
   }
-  return { settings: { ...seedSettings, ...(raw.settings || {}) }, nodes, edges };
+  return { settings: settingsOf(raw.settings || {}), nodes, edges };
 }
+
+const HEX = /^#[0-9a-f]{6}$/i;
+const clamp = (v, o) => Math.min(o.max, Math.max(o.min, Number.isFinite(+v) ? +v : GRAPH_DEFAULTS[o.k]));
+function settingsOf(raw) {
+  const s = { ...clone(seedSettings), ...raw };
+  s.links = Array.isArray(s.links) ? s.links : [];
+  s.look = LOOKS[s.look] ? s.look : "a";
+  const c = s.colors && typeof s.colors === "object" ? s.colors : {};
+  s.colors = { name: PALETTES[c.name] || c.name === "custom" ? c.name : "frosted" };
+  for (const k of ["sell", "build", "make"]) s.colors[k] = HEX.test(c[k] || "") ? c[k] : (PALETTES[s.colors.name] || PALETTES.frosted)[k];
+  const g = s.graph && typeof s.graph === "object" ? s.graph : {};
+  s.graph = { arrows: g.arrows === true, open: g.open !== false };
+  for (const o of [...GRAPH_DISPLAY, ...GRAPH_FORCES]) s.graph[o.k] = clamp(g[o.k], o);
+  const r = s.resume && typeof s.resume === "object" ? s.resume : {};
+  s.resume = { url: String(r.url || ""), name: String(r.name || ""), size: Number(r.size) || 0, updated: String(r.updated || ""), show: r.show !== false, label: String(r.label || "Resume") };
+  return s;
+}
+
+// The three colours in use: a preset, or his own picks.
+export const paletteOf = (s) => (s.colors.name === "custom" ? s.colors : PALETTES[s.colors.name] || PALETTES.frosted);
 
 /* ---------- preview mode ---------- */
 export function demoLoad() {
