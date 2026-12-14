@@ -9,6 +9,7 @@ create schema if not exists private;
 revoke all on schema private from public, anon, authenticated;
 
 create table if not exists private.owner (email text primary key);
+alter table private.owner enable row level security; -- only the owner checks below read it
 insert into private.owner (email) values (lower('OWNER_EMAIL_HERE')) on conflict do nothing;
 
 create or replace function public.is_owner()
