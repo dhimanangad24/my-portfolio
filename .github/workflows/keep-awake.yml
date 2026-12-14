@@ -1,0 +1,45 @@
+# Keeps the free Supabase project from pausing, with no one lifting a finger.
+# Once a day it reads one tiny public row from the database (Supabase pauses
+# free projects after a week with no requests), then tells GitHub to keep this
+# schedule switched on (GitHub turns off schedules in repos that go quiet
+# for 60 days).
+name: Keep Supabase awake
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # every day, 08:47 in India
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read one row from Supabase
+        run: |
+          URL=$(sed -n 's/.*SUPABASE_URL *= *"\(.*\)".*/\1/p' assets/js/config.js)
+          KEY=$(sed -n 's/.*SUPABASE_KEY *= *"\(.*\)".*/\1/p' assets/js/config.js)
+          if [ -z "$URL" ] || [ -z "$KEY" ]; then
+            echo "Supabase isn't set up in config.js yet. Nothing to ping."
+            exit 0
+          fi
+          for try in 1 2 3; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -H "apikey: $KEY" "$URL/rest/v1/settings?select=id&limit=1")
+            echo "Try $try: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "::error::Supabase did not answer. Open the Supabase dashboard and restore the project if it says paused."
+          exit 1
+
+      - name: Keep this daily schedule switched on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keep-awake.yml/enable"
